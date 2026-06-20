@@ -325,5 +325,200 @@
       "orderDate": "2026-06-19T10:30:00.000Z"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "products": [
+    {
+      "id": "p1",
+      "name": "Wireless Bluetooth Headphones",
+      "description": "Premium over-ear wireless headphones with active noise cancellation, 40-hour battery life, and crystal-clear sound quality. Features Bluetooth 5.3, foldable design, and built-in microphone for hands-free calls.",
+      "shortDescription": "Premium ANC headphones with 40hr battery",
+      "price": 149.99,
+      "category": "Electronics",
+      "images": [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+        "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600",
+        "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=600"
+      ],
+      "rating": 4.7,
+      "stock": 45,
+      "createdAt": "2026-06-01T10:00:00Z"
+    },
+    {
+      "id": "p2",
+      "name": "Smart Fitness Watch Pro",
+      "description": "Advanced fitness smartwatch with heart rate monitoring, GPS tracking, sleep analysis, and 100+ workout modes. Water-resistant up to 50m with a beautiful AMOLED display and 7-day battery life.",
+      "shortDescription": "Advanced fitness watch with GPS & heart rate",
+      "price": 299.99,
+      "category": "Electronics",
+      "images": [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
+        "https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=600",
+        "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600"
+      ],
+      "rating": 4.5,
+      "stock": 30,
+      "createdAt": "2026-06-02T10:00:00Z"
+    },
+    {
+      "id": "p3",
+      "name": "Organic Cotton T-Shirt",
+      "description": "Eco-friendly premium organic cotton t-shirt with a relaxed fit. Made from 100% GOTS-certified organic cotton, featuring reinforced stitching and a soft, breathable fabric perfect for everyday wear.",
+      "shortDescription": "Eco-friendly organic cotton casual tee",
+      "price": 34.99,
+      "category": "Clothing",
+      "images": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
+        "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600",
+        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600"
+      ],
+      "rating": 4.3,
+      "stock": 120,
+      "createdAt": "2026-06-03T10:00:00Z"
+    },
+    {
+      "id": "p4",
+      "name": "Stainless Steel Water Bottle",
+      "description": "Double-wall vacuum insulated water bottle that keeps drinks cold for 24 hours or hot for 12 hours. Made from BPA-free 18/8 food-grade stainless steel with a leak-proof lid. Available in 750ml.",
+      "shortDescription": "Insulated bottle, cold 24hrs / hot 12hrs",
+      "price": 24.99,
+      "category": "Home & Kitchen",
+      "images": [
+        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",
+        "https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?w=600",
+        "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600"
+      ],
+      "rating": 4.8,
+      "stock": 200,
+      "createdAt": "2026-06-04T10:00:00Z"
+    },
+    {
+      "id": "p5",
+      "name": "JavaScript: The Good Parts",
+      "description": "A deep dive into the beautiful features of JavaScript. This authoritative book scrapes away the bad features to reveal a subset of JavaScript that's more reliable and maintainable. Essential reading for every JavaScript developer.",
+      "shortDescription": "Essential JavaScript programming guide",
+      "price": 29.99,
+      "category": "Books",
+      "images": [
+        "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600",
+        "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600",
+        "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600"
+      ],
+      "rating": 4.6,
+      "stock": 75,
+      "createdAt": "2026-06-05T10:00:00Z"
+    },
+    {
+      "id": "p6",
+      "name": "Ergonomic Office Chair",
+      "description": "Premium ergonomic office chair with lumbar support, adjustable armrests, headrest, and breathable mesh back. Features a heavy-duty base with smooth-rolling casters and supports up to 150kg.",
+      "shortDescription": "Premium ergonomic chair with lumbar support",
+      "price": 449.99,
+      "category": "Home & Kitchen",
+      "images": [
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=600",
+        "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600",
+        "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=600"
+      ],
+      "rating": 4.4,
+      "stock": 15,
+      "createdAt": "2026-06-06T10:00:00Z"
+    },
+    {
+      "id": "p7",
+      "name": "Running Shoes Ultra Boost",
+      "description": "Lightweight and responsive running shoes with energy-returning cushioning and a flexible knit upper. Features a Continental rubber outsole for superior grip and a supportive heel counter for stability.",
+      "shortDescription": "Lightweight responsive running shoes",
+      "price": 179.99,
+      "category": "Clothing",
+      "images": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+        "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600"
+      ],
+      "rating": 4.9,
+      "stock": 60,
+      "createdAt": "2026-06-07T10:00:00Z"
+    },
+    {
+      "id": "p8",
+      "name": "Portable Bluetooth Speaker",
+      "description": "Compact waterproof Bluetooth speaker with 360-degree sound, deep bass, and 20-hour playtime. IPX7 waterproof rated, perfect for outdoor adventures. Features built-in microphone and USB-C fast charging.",
+      "shortDescription": "Waterproof speaker with 360° sound",
+      "price": 79.99,
+      "category": "Electronics",
+      "images": [
+        "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+        "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600",
+        "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600"
+      ],
+      "rating": 4.2,
+      "stock": 85,
+      "createdAt": "2026-06-08T10:00:00Z"
+    },
+    {
+      "id": "p9",
+      "name": "Ceramic Coffee Mug Set",
+      "description": "Set of 4 handcrafted ceramic coffee mugs in assorted colors. Each mug holds 350ml and is microwave and dishwasher safe. The matte finish and comfortable handle make them perfect for your daily coffee routine.",
+      "shortDescription": "Set of 4 handcrafted ceramic mugs",
+      "price": 39.99,
+      "category": "Home & Kitchen",
+      "images": [
+        "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600",
+        "https://images.unsplash.com/photo-1572119865084-43c285814d63?w=600",
+        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+      ],
+      "rating": 4.1,
+      "stock": 0,
+      "createdAt": "2026-06-09T10:00:00Z"
+    },
+    {
+      "id": "p10",
+      "name": "Leather Laptop Backpack",
+      "description": "Premium genuine leather laptop backpack with padded compartment for up to 15.6\" laptops. Features multiple organizer pockets, anti-theft hidden zipper, and waterproof lining. Ideal for professionals.",
+      "shortDescription": "Genuine leather backpack for 15.6\" laptops",
+      "price": 119.99,
+      "category": "Accessories",
+      "images": [
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
+        "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600",
+        "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600"
+      ],
+      "rating": 4.6,
+      "stock": 35,
+      "createdAt": "2026-06-10T10:00:00Z"
+    },
+    {
+      "id": "p11",
+      "name": "Minimalist Desk Lamp",
+      "description": "Modern LED desk lamp with adjustable brightness and color temperature. Features a sleek aluminum body, touch-sensitive controls, USB charging port, and memory function. Perfect for reading and working.",
+      "shortDescription": "Modern LED lamp with adjustable brightness",
+      "price": 59.99,
+      "category": "Home & Kitchen",
+      "images": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057ab3fe?w=600",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600",
+        "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600"
+      ],
+      "rating": 4.3,
+      "stock": 50,
+      "createdAt": "2026-06-11T10:00:00Z"
+    },
+    {
+      "id": "p12",
+      "name": "Wireless Mechanical Keyboard",
+      "description": "Compact 75% mechanical keyboard with hot-swappable switches, RGB backlighting, and triple-mode connectivity (Bluetooth, 2.4GHz, USB-C). Features PBT keycaps and a 4000mAh rechargeable battery.",
+      "shortDescription": "Compact mechanical keyboard with RGB",
+      "price": 89.99,
+      "category": "Electronics",
+      "images": [
+        "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
+        "https://images.unsplash.com/photo-1595225476474-87563907a212?w=600",
+        "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600"
+      ],
+      "rating": 4.7,
+      "stock": 40,
+      "createdAt": "2026-06-12T10:00:00Z"
+    }
+  ],
+  "orders": [],
+  "carts": []
 }

@@ -1,20 +1,22 @@
 export interface OrderItem {
-  productId: number | string;
+  productId: string;
   productName: string;
-  quantity: number;
+  productImage: string;
   price: number;
+  quantity: number;
+  subtotal: number;
 }
 
 export interface Order {
-  id?: number | string;
+  id?: string;
+  userId: string;
   customerName: string;
   customerEmail: string;
-  customerPhone: string;
   shippingAddress: string;
+  city: string;
+  phone: string;
   items: OrderItem[];
-  total: number;
+  totalAmount: number;
   status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
-  paymentStatus: 'paid' | 'unpaid' | 'refunded';
-  orderDate: string;
-  notes?: string;
+  createdAt: string;
 }

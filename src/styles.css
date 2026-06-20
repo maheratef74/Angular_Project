@@ -340,4 +340,73 @@ body {
     width: 100%;
     justify-content: center;
   }
+/* Main Navbar */
+.main-navbar {
+  background: var(--dark-gradient);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.main-navbar .nav-link {
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.main-navbar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+}
+
+.main-navbar .nav-link.active {
+  background: rgba(79, 70, 229, 0.25);
+  color: #fff !important;
+}
+
+/* Cart Nav Button */
+.cart-nav-btn {
+  transition: all 0.2s ease;
+}
+
+.cart-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.cart-nav-btn.active {
+  background: rgba(79, 70, 229, 0.3) !important;
+  border-color: rgba(79, 70, 229, 0.5) !important;
+}
+
+/* Cart Badge */
+.cart-badge {
+  font-size: 0.65rem;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: badgePop 0.3s ease forwards;
+}
+
+@keyframes badgePop {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }

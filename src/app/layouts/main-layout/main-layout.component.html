@@ -1,9 +1,10 @@
 <div class="d-flex flex-column min-vh-100 bg-light animate-fade-in">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm border-bottom border-secondary">
+  <!-- Navigation Header -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm main-navbar">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center fw-bold text-white fs-4" routerLink="/dashboard">
-        <i class="bi bi-mortarboard-fill text-warning me-2 fs-3"></i>
-        <span>GradProj <span class="text-primary">Portal</span></span>
+      <a class="navbar-brand d-flex align-items-center fw-bold text-white fs-4" routerLink="/products">
+        <i class="bi bi-shop-window text-warning me-2 fs-3"></i>
+        <span>Shop<span class="text-info">Hub</span></span>
       </a>
 
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -13,41 +14,46 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link px-3 fw-semibold" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <a class="nav-link px-3 fw-semibold" routerLink="/dashboard" routerLinkActive="active">
               <i class="bi bi-speedometer2 me-1"></i> Dashboard
             </a>
           </li>
-          <li class="nav-item" *ngIf="isAdmin">
-            <a class="nav-link px-3 fw-semibold" routerLink="/admin/products" routerLinkActive="active">
-              <i class="bi bi-box me-1"></i> Products
+          <li class="nav-item">
+            <a class="nav-link px-3 fw-semibold" routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+              <i class="bi bi-grid-3x3-gap me-1"></i> Products
             </a>
           </li>
-          <li class="nav-item" *ngIf="isAdmin">
-            <a class="nav-link px-3 fw-semibold" routerLink="/admin/categories" routerLinkActive="active">
-              <i class="bi bi-tags me-1"></i> Categories
-            </a>
-          </li>
-          <li class="nav-item" *ngIf="isAdmin">
-            <a class="nav-link px-3 fw-semibold" routerLink="/admin/orders" routerLinkActive="active">
-              <i class="bi bi-truck me-1"></i> Orders
+          <li class="nav-item">
+            <a class="nav-link px-3 fw-semibold" routerLink="/orders" routerLinkActive="active">
+              <i class="bi bi-receipt me-1"></i> My Orders
             </a>
           </li>
         </ul>
 
         <div class="d-flex align-items-center gap-3">
+          <!-- Cart Button with Badge -->
+          <a routerLink="/cart" class="btn btn-outline-light position-relative rounded-pill px-3 cart-nav-btn" routerLinkActive="active" id="cartNavBtn">
+            <i class="bi bi-cart3 me-1"></i> Cart
+            <span
+              *ngIf="cartItemCount > 0"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge"
+            >
+              {{ cartItemCount }}
+            </span>
+          </a>
+
+          <!-- User info badge -->
           <div class="text-end text-light d-none d-sm-block">
-            <div class="fw-semibold text-white">{{ currentUser()?.fullName }}</div>
-            <div class="small text-muted text-capitalize d-flex align-items-center justify-content-end gap-1">
-              <span *ngIf="isAdmin" class="badge bg-danger" style="font-size: 0.6rem;">ADMIN</span>
-              {{ currentUser()?.role }} account
-            </div>
+            <div class="fw-semibold text-white small">{{ currentUser()?.fullName }}</div>
+            <div class="small text-white-50 text-capitalize">{{ currentUser()?.role }} account</div>
           </div>
 
           <div class="vr bg-secondary d-none d-sm-block" style="height: 35px;"></div>
-
-          <button class="btn btn-outline-danger d-flex align-items-center gap-2 fw-semibold px-3" (click)="logout()">
+          
+          <!-- Logout Button -->
+          <button class="btn btn-outline-danger d-flex align-items-center gap-2 fw-semibold px-3 rounded-pill" (click)="logout()" id="logoutBtn">
             <i class="bi bi-box-arrow-right"></i>
-            <span>Logout</span>
+            <span class="d-none d-sm-inline">Logout</span>
           </button>
         </div>
       </div>
@@ -60,7 +66,7 @@
 
   <footer class="bg-white border-top py-4 text-center mt-auto shadow-sm">
     <div class="container">
-      <p class="text-muted small mb-0">&copy; 2026 Graduation Project Team. Built with Angular 17 & Standalone Architecture.</p>
+      <p class="text-muted small mb-0">&copy; 2026 ShopHub. Built with Angular 17 &amp; Standalone Architecture.</p>
     </div>
   </footer>
 </div>

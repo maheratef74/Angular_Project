@@ -1,12 +1,12 @@
 export interface Product {
-  id?: number | string;
+  id: string;
   name: string;
   description: string;
+  shortDescription: string;
   price: number;
   category: string;
-  categoryId: number | string;
-  image: string;
+  images: string[];
+  rating: number;
   stock: number;
-  status: 'active' | 'inactive';
-  createdAt?: string;
+  createdAt: string;
 }

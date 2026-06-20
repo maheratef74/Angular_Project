@@ -1,0 +1,260 @@
+<!-- Products Listing Page -->
+<div class="container py-4 animate-fade-in">
+  <!-- Page Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+    <div>
+      <h1 class="fw-bold mb-1 page-title">
+        <i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>Our Products
+      </h1>
+      <p class="text-muted mb-0" *ngIf="!isLoading()">
+        Showing {{ filteredProducts().length }} product{{ filteredProducts().length !== 1 ? 's' : '' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Search & Filters Bar -->
+  <div class="filters-card mb-4">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <!-- Search -->
+        <div class="row g-3 mb-3">
+          <div class="col-12">
+            <div class="input-group input-group-lg search-input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search text-muted"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control border-start-0 ps-0"
+                placeholder="Search products by name, description..."
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="onSearch()"
+                id="searchInput"
+              />
+              <button class="btn btn-primary px-4" (click)="onSearch()" id="searchBtn">
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters Row -->
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label text-muted small fw-semibold">
+              <i class="bi bi-tag me-1"></i>Category
+            </label>
+            <select
+              class="form-select"
+              [(ngModel)]="selectedCategory"
+              (ngModelChange)="onFilterChange()"
+              id="categoryFilter"
+            >
+              <option value="">All Categories</option>
+              <option *ngFor="let cat of categories()" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-sm-3 col-lg-2">
+            <label class="form-label text-muted small fw-semibold">
+              <i class="bi bi-currency-dollar me-1"></i>Min Price
+            </label>
+            <input
+              type="number"
+              class="form-control"
+              placeholder="0"
+              [(ngModel)]="minPrice"
+              (ngModelChange)="onPriceFilterChange()"
+              min="0"
+              id="minPriceFilter"
+            />
+          </div>
+
+          <div class="col-6 col-sm-3 col-lg-2">
+            <label class="form-label text-muted small fw-semibold">
+              <i class="bi bi-currency-dollar me-1"></i>Max Price
+            </label>
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Any"
+              [(ngModel)]="maxPrice"
+              (ngModelChange)="onPriceFilterChange()"
+              min="0"
+              id="maxPriceFilter"
+            />
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label text-muted small fw-semibold">
+              <i class="bi bi-sort-down me-1"></i>Sort By
+            </label>
+            <select
+              class="form-select"
+              [(ngModel)]="selectedSort"
+              (ngModelChange)="onFilterChange()"
+              id="sortFilter"
+            >
+              <option value="newest">Newest First</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="name_asc">Name: A to Z</option>
+              <option value="name_desc">Name: Z to A</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-2 d-flex flex-column gap-2">
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="inStockFilter"
+                [(ngModel)]="showInStockOnly"
+                (ngModelChange)="onStockFilterChange()"
+              />
+              <label class="form-check-label small" for="inStockFilter">In Stock Only</label>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" (click)="clearFilters()" id="clearFiltersBtn">
+              <i class="bi bi-x-circle me-1"></i>Clear All
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="row g-4">
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let i of [1,2,3,4,5,6,7,8]">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="skeleton-image"></div>
+        <div class="card-body p-3">
+          <div class="skeleton-text mb-2" style="width: 70%"></div>
+          <div class="skeleton-text mb-2" style="width: 90%"></div>
+          <div class="skeleton-text" style="width: 40%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage() && !isLoading()" class="text-center py-5">
+    <div class="card border-0 shadow-sm rounded-4 p-5 mx-auto" style="max-width: 500px;">
+      <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+      <h4 class="fw-bold mt-3">Oops! Something went wrong</h4>
+      <p class="text-muted">{{ errorMessage() }}</p>
+      <button class="btn btn-primary" (click)="loadProducts()">
+        <i class="bi bi-arrow-clockwise me-2"></i>Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading() && !errorMessage() && filteredProducts().length === 0" class="text-center py-5">
+    <div class="card border-0 shadow-sm rounded-4 p-5 mx-auto" style="max-width: 500px;">
+      <i class="bi bi-search text-muted" style="font-size: 3rem;"></i>
+      <h4 class="fw-bold mt-3">No Products Found</h4>
+      <p class="text-muted">Try adjusting your search or filter criteria.</p>
+      <button class="btn btn-primary" (click)="clearFilters()">
+        <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!isLoading() && !errorMessage() && filteredProducts().length > 0" class="row g-4">
+    <div
+      class="col-12 col-sm-6 col-lg-4 col-xl-3"
+      *ngFor="let product of paginatedProducts(); let i = index"
+      [style.animation-delay]="i * 0.05 + 's'"
+    >
+      <a [routerLink]="['/products', product.id]" class="text-decoration-none">
+        <div class="card product-card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+          <!-- Product Image -->
+          <div class="product-image-wrapper position-relative">
+            <img
+              [src]="product.images[0]"
+              [alt]="product.name"
+              class="card-img-top product-image"
+              loading="lazy"
+            />
+            <!-- Stock Badge -->
+            <span
+              class="badge position-absolute top-0 end-0 m-2 rounded-pill px-3 py-2"
+              [ngClass]="product.stock > 0 ? 'bg-success' : 'bg-danger'"
+            >
+              {{ product.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+            </span>
+            <!-- Category Badge -->
+            <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-2 rounded-pill px-3 py-2">
+              {{ product.category }}
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body d-flex flex-column p-3">
+            <h6 class="card-title fw-bold text-dark mb-1 product-name">{{ product.name }}</h6>
+            <p class="text-muted small mb-2 flex-grow-1 product-desc">{{ product.shortDescription }}</p>
+
+            <!-- Rating -->
+            <div class="d-flex align-items-center mb-2">
+              <div class="stars me-2">
+                <i
+                  *ngFor="let star of getStarArray(product.rating)"
+                  class="bi"
+                  [ngClass]="star ? 'bi-star-fill text-warning' : 'bi-star text-muted'"
+                ></i>
+              </div>
+              <span class="text-muted small">({{ product.rating }})</span>
+            </div>
+
+            <!-- Price & Add to Cart -->
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="fw-bold text-primary fs-5">${{ product.price | number:'1.2-2' }}</span>
+              <button
+                class="btn btn-sm rounded-pill px-3"
+                [ngClass]="isInCart(product.id) ? 'btn-success' : 'btn-primary'"
+                [disabled]="product.stock === 0"
+                (click)="addToCart(product, $event)"
+                [id]="'addToCartBtn-' + product.id"
+              >
+                <i class="bi" [ngClass]="isInCart(product.id) ? 'bi-check-lg' : 'bi-cart-plus'"></i>
+                {{ isInCart(product.id) ? 'Added' : 'Add' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalPages() > 1" class="d-flex justify-content-center mt-5" aria-label="Products pagination">
+    <ul class="pagination pagination-lg gap-1">
+      <li class="page-item" [class.disabled]="currentPage() === 1">
+        <button class="page-link rounded-3 border-0 shadow-sm" (click)="goToPage(currentPage() - 1)" id="prevPageBtn">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+      </li>
+      <li
+        class="page-item"
+        *ngFor="let page of [].constructor(totalPages()); let i = index"
+        [class.active]="currentPage() === i + 1"
+      >
+        <button
+          class="page-link rounded-3 border-0 shadow-sm"
+          (click)="goToPage(i + 1)"
+          [id]="'pageBtn-' + (i + 1)"
+        >
+          {{ i + 1 }}
+        </button>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage() === totalPages()">
+        <button class="page-link rounded-3 border-0 shadow-sm" (click)="goToPage(currentPage() + 1)" id="nextPageBtn">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>

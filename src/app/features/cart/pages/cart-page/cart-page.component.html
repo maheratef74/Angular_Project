@@ -1,0 +1,153 @@
+<!-- Shopping Cart Page -->
+<div class="container py-4 animate-fade-in">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="fw-bold mb-1 page-title">
+        <i class="bi bi-cart3 text-primary me-2"></i>Shopping Cart
+      </h1>
+      <p class="text-muted mb-0">{{ totalItems }} item{{ totalItems !== 1 ? 's' : '' }} in your cart</p>
+    </div>
+    <a routerLink="/products" class="btn btn-outline-primary rounded-pill px-4">
+      <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+    </a>
+  </div>
+
+  <!-- Empty Cart State -->
+  <div *ngIf="cartItems.length === 0" class="text-center py-5">
+    <div class="card border-0 shadow-sm rounded-4 p-5 mx-auto" style="max-width: 500px;">
+      <div class="empty-cart-icon mb-4">
+        <i class="bi bi-cart-x" style="font-size: 4rem; color: #cbd5e1;"></i>
+      </div>
+      <h4 class="fw-bold">Your Cart is Empty</h4>
+      <p class="text-muted">Looks like you haven't added any products yet. Start shopping to fill your cart!</p>
+      <a routerLink="/products" class="btn btn-primary btn-lg rounded-pill px-5 mt-2">
+        <i class="bi bi-shop me-2"></i>Browse Products
+      </a>
+    </div>
+  </div>
+
+  <!-- Cart Content -->
+  <div *ngIf="cartItems.length > 0" class="row g-4">
+    <!-- Cart Items -->
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <!-- Header -->
+        <div class="card-header bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+          <h5 class="mb-0 fw-bold">Cart Items</h5>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3" (click)="clearCart()" id="clearCartBtn">
+            <i class="bi bi-trash3 me-1"></i>Clear Cart
+          </button>
+        </div>
+
+        <!-- Items List -->
+        <div class="card-body p-0">
+          <div
+            *ngFor="let item of cartItems; let i = index; let last = last"
+            class="cart-item p-4 d-flex gap-3 align-items-start"
+            [class.border-bottom]="!last"
+          >
+            <!-- Product Image -->
+            <a [routerLink]="['/products', item.product.id]" class="text-decoration-none flex-shrink-0">
+              <div class="cart-item-image rounded-3 overflow-hidden">
+                <img [src]="item.product.images[0]" [alt]="item.product.name" />
+              </div>
+            </a>
+
+            <!-- Product Details -->
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div>
+                  <a [routerLink]="['/products', item.product.id]" class="text-decoration-none">
+                    <h6 class="fw-bold text-dark mb-1 cart-item-name">{{ item.product.name }}</h6>
+                  </a>
+                  <span class="badge bg-light text-muted border rounded-pill px-2 py-1 small">
+                    {{ item.product.category }}
+                  </span>
+                </div>
+                <button
+                  class="btn btn-link text-danger p-0 ms-2"
+                  (click)="removeItem(item.product.id)"
+                  [id]="'removeItemBtn-' + item.product.id"
+                  title="Remove item"
+                >
+                  <i class="bi bi-x-lg fs-5"></i>
+                </button>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-end mt-3">
+                <!-- Quantity Controls -->
+                <div class="input-group quantity-control">
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="decrementQuantity(item)"
+                    [id]="'decrementBtn-' + item.product.id"
+                  >
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <span class="input-group-text bg-white fw-bold px-3 border-secondary small">{{ item.quantity }}</span>
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="incrementQuantity(item)"
+                    [disabled]="item.quantity >= item.product.stock"
+                    [id]="'incrementBtn-' + item.product.id"
+                  >
+                    <i class="bi bi-plus"></i>
+                  </button>
+                </div>
+
+                <!-- Item Price -->
+                <div class="text-end">
+                  <div class="text-muted small">${{ item.product.price | number:'1.2-2' }} each</div>
+                  <div class="fw-bold text-primary fs-5">${{ getItemSubtotal(item) | number:'1.2-2' }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 sticky-summary">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-4">
+            <i class="bi bi-receipt me-2 text-primary"></i>Order Summary
+          </h5>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Subtotal ({{ totalItems }} items)</span>
+            <span class="fw-semibold">${{ totalPrice | number:'1.2-2' }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Shipping</span>
+            <span class="fw-semibold text-success">Free</span>
+          </div>
+          <hr />
+          <div class="d-flex justify-content-between mb-4">
+            <span class="fw-bold fs-5">Total</span>
+            <span class="fw-bold fs-5 text-primary">${{ totalPrice | number:'1.2-2' }}</span>
+          </div>
+
+          <a routerLink="/checkout" class="btn btn-primary btn-lg w-100 fw-semibold shadow-sm checkout-btn mb-3" id="checkoutBtn">
+            <i class="bi bi-lock me-2"></i>Proceed to Checkout
+          </a>
+
+          <a routerLink="/products" class="btn btn-outline-secondary w-100 rounded-pill">
+            <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+          </a>
+
+          <!-- Security Badge -->
+          <div class="text-center mt-4">
+            <div class="d-flex justify-content-center gap-3 text-muted small">
+              <span><i class="bi bi-shield-check me-1"></i>Secure</span>
+              <span><i class="bi bi-truck me-1"></i>Free Shipping</span>
+              <span><i class="bi bi-arrow-return-left me-1"></i>Easy Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

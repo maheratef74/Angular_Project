@@ -46,6 +46,24 @@ export const routes: Routes = [
         path: 'admin/orders',
         canActivate: [adminGuard],
         loadComponent: () => import('./features/admin/pages/admin-orders/admin-orders.component').then(m => m.AdminOrdersComponent)
+        path: 'products',
+        loadComponent: () => import('./features/products/pages/products-list/products-list.component').then(m => m.ProductsListComponent)
+      },
+      {
+        path: 'products/:id',
+        loadComponent: () => import('./features/products/pages/product-detail/product-detail.component').then(m => m.ProductDetailComponent)
+      },
+      {
+        path: 'cart',
+        loadComponent: () => import('./features/cart/pages/cart-page/cart-page.component').then(m => m.CartPageComponent)
+      },
+      {
+        path: 'checkout',
+        loadComponent: () => import('./features/orders/pages/checkout-page/checkout-page.component').then(m => m.CheckoutPageComponent)
+      },
+      {
+        path: 'orders',
+        loadComponent: () => import('./features/orders/pages/my-orders/my-orders.component').then(m => m.MyOrdersComponent)
       }
     ]
   },
