@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
-  // Public Routes (using Auth Layout and lazy loading components)
   {
     path: '',
     loadComponent: () => import('./layouts/auth-layout/auth-layout.component').then(m => m.AuthLayoutComponent),
@@ -22,8 +22,7 @@ export const routes: Routes = [
       }
     ]
   },
-  
-  // Protected Routes (using Main Layout, protected by authGuard, and lazy loading components)
+
   {
     path: '',
     loadComponent: () => import('./layouts/main-layout/main-layout.component').then(m => m.MainLayoutComponent),
@@ -32,11 +31,25 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () => import('./features/dashboard/pages/dashboard-page/dashboard-page.component').then(m => m.DashboardPageComponent)
+      },
+      {
+        path: 'admin/products',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./features/admin/pages/admin-products/admin-products.component').then(m => m.AdminProductsComponent)
+      },
+      {
+        path: 'admin/categories',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./features/admin/pages/admin-categories/admin-categories.component').then(m => m.AdminCategoriesComponent)
+      },
+      {
+        path: 'admin/orders',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./features/admin/pages/admin-orders/admin-orders.component').then(m => m.AdminOrdersComponent)
       }
     ]
   },
 
-  // Fallback route (redirect unmatching paths to /login)
   {
     path: '**',
     redirectTo: 'login'

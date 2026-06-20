@@ -1,0 +1,203 @@
+<div class="container-fluid py-4 animate-fade-in admin-page">
+  <div class="d-flex justify-content-between align-items-center mb-4 admin-page-header">
+    <div>
+      <span class="admin-eyebrow">Operations / Fulfillment</span>
+      <h2 class="fw-bold mb-1">Orders Management</h2>
+      <p class="text-muted mb-0">{{ filteredOrders.length }} order(s) found</p>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div class="card border-0 shadow-sm mb-4 admin-filter-panel">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+            <input type="search" class="form-control" aria-label="Search orders" placeholder="Search by name, email, or order ID..." [(ngModel)]="searchTerm" (input)="applyFilters()">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" aria-label="Filter by order status" [(ngModel)]="selectedStatus" (change)="applyFilters()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" aria-label="Filter by payment status" [(ngModel)]="selectedPayment" (change)="applyFilters()">
+            <option value="">All Payments</option>
+            <option value="paid">Paid</option>
+            <option value="unpaid">Unpaid</option>
+            <option value="refunded">Refunded</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" (click)="searchTerm=''; selectedStatus=''; selectedPayment=''; applyFilters()">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm admin-data-panel">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="7" class="text-center py-5">
+              <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading orders</span></span>
+            </td>
+          </tr>
+          <tr *ngIf="!loading && filteredOrders.length === 0">
+            <td colspan="7" class="text-center py-5 text-muted">
+              <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+              No orders found
+            </td>
+          </tr>
+          <tr *ngFor="let order of filteredOrders">
+            <td class="fw-semibold">#{{ order.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ order.customerName }}</div>
+              <div class="small text-muted">{{ order.customerEmail }}</div>
+            </td>
+            <td class="fw-bold">{{ order.total | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td class="small text-muted">{{ formatDate(order.orderDate) }}</td>
+            <td>
+              <span class="badge d-flex align-items-center gap-1" style="width: fit-content;" [ngClass]="getStatusBadgeClass(order.status)">
+                <i [class]="getStatusIcon(order.status)"></i> {{ order.status }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="getPaymentBadgeClass(order.paymentStatus)">
+                {{ order.paymentStatus }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary" (click)="viewDetails(order)">
+                <i class="bi bi-eye me-1"></i> View
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal admin-modal" [class.show]="showDetailModal" [class.d-block]="showDetailModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="order-detail-title">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow" *ngIf="selectedOrder">
+      <div class="modal-header border-0 pb-0">
+        <h5 id="order-detail-title" class="modal-title fw-bold">Order #{{ selectedOrder.id }}</h5>
+        <button type="button" class="btn-close" aria-label="Close order details" (click)="closeDetails()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-person me-2"></i>Customer Information</h6>
+                <div class="mb-2"><strong>Name:</strong> {{ selectedOrder.customerName }}</div>
+                <div class="mb-2"><strong>Email:</strong> {{ selectedOrder.customerEmail }}</div>
+                <div class="mb-2"><strong>Phone:</strong> {{ selectedOrder.customerPhone }}</div>
+                <div><strong>Address:</strong> {{ selectedOrder.shippingAddress }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Order Status</h6>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Status</label>
+                  <select class="form-select" [disabled]="updating" [ngModel]="selectedOrder.status" (ngModelChange)="updateStatus(selectedOrder!, $event)">
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label small fw-semibold">Payment Status</label>
+                  <select class="form-select" [disabled]="updating" [ngModel]="selectedOrder.paymentStatus" (ngModelChange)="updatePaymentStatus(selectedOrder!, $event)">
+                    <option value="paid">Paid</option>
+                    <option value="unpaid">Unpaid</option>
+                    <option value="refunded">Refunded</option>
+                  </select>
+                </div>
+                <div class="mt-3">
+                  <small class="text-muted">Order date: {{ formatDate(selectedOrder.orderDate) }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-cart me-2"></i>Order Items</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm mb-0">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-end">Price</th>
+                        <th class="text-end">Subtotal</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of selectedOrder.items">
+                        <td>{{ item.productName }}</td>
+                        <td class="text-center">{{ item.quantity }}</td>
+                        <td class="text-end">{{ item.price | currency:'USD':'symbol':'1.2-2' }}</td>
+                        <td class="text-end fw-semibold">{{ item.price * item.quantity | currency:'USD':'symbol':'1.2-2' }}</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr class="fw-bold">
+                        <td colspan="3" class="text-end">Total:</td>
+                        <td class="text-end">{{ selectedOrder.total | currency:'USD':'symbol':'1.2-2' }}</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12" *ngIf="selectedOrder.notes">
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <h6 class="fw-bold mb-2"><i class="bi bi-chat me-2"></i>Notes</h6>
+                <p class="mb-0">{{ selectedOrder.notes }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary px-4" (click)="closeDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showDetailModal"></div>

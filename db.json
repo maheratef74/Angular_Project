@@ -13,6 +13,316 @@
       "password": "123456",
       "role": "admin",
       "id": "yDbis6_oix4"
+    },
+    {
+      "fullName": "admin",
+      "email": "admin@gmail.com",
+      "password": "123456789",
+      "role": "admin",
+      "id": "laIvfiYxR1o"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat1",
+      "name": "Electronics",
+      "description": "Electronic devices and gadgets"
+    },
+    {
+      "id": "cat2",
+      "name": "Clothing",
+      "description": "Apparel and fashion items"
+    },
+    {
+      "id": "cat3",
+      "name": "Home & Kitchen",
+      "description": "Home appliances and kitchen tools"
+    },
+    {
+      "id": "cat4",
+      "name": "Books",
+      "description": "Books and educational materials"
+    },
+    {
+      "id": "cat5",
+      "name": "Sports",
+      "description": "Sports equipment and accessories"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod1",
+      "name": "Wireless Bluetooth Headphones",
+      "description": "Premium noise-cancelling wireless headphones with 30-hour battery life",
+      "price": 79.99,
+      "category": "Electronics",
+      "categoryId": "cat1",
+      "image": "https://placehold.co/200x200/4f46e5/ffffff?text=Headphones",
+      "stock": 45,
+      "status": "active",
+      "createdAt": "2026-01-15T10:30:00.000Z"
+    },
+    {
+      "id": "prod2",
+      "name": "Smart Watch Pro",
+      "description": "Fitness tracker with heart rate monitor and GPS",
+      "price": 199.99,
+      "category": "Electronics",
+      "categoryId": "cat1",
+      "image": "https://placehold.co/200x200/3b82f6/ffffff?text=Smart+Watch",
+      "stock": 28,
+      "status": "active",
+      "createdAt": "2026-02-10T14:00:00.000Z"
+    },
+    {
+      "id": "prod3",
+      "name": "Classic Cotton T-Shirt",
+      "description": "Comfortable 100% cotton t-shirt available in multiple colors",
+      "price": 24.99,
+      "category": "Clothing",
+      "categoryId": "cat2",
+      "image": "https://placehold.co/200x200/10b981/ffffff?text=T-Shirt",
+      "stock": 150,
+      "status": "active",
+      "createdAt": "2026-01-20T09:00:00.000Z"
+    },
+    {
+      "id": "prod4",
+      "name": "Slim Fit Jeans",
+      "description": "Modern slim fit denim jeans with stretch fabric",
+      "price": 49.99,
+      "category": "Clothing",
+      "categoryId": "cat2",
+      "image": "https://placehold.co/200x200/f59e0b/ffffff?text=Jeans",
+      "stock": 0,
+      "status": "inactive",
+      "createdAt": "2026-03-05T11:00:00.000Z"
+    },
+    {
+      "id": "prod5",
+      "name": "Stainless Steel Blender",
+      "description": "High-performance blender with 1000W motor and 6 blades",
+      "price": 89.99,
+      "category": "Home & Kitchen",
+      "categoryId": "cat3",
+      "image": "https://placehold.co/200x200/ef4444/ffffff?text=Blender",
+      "stock": 18,
+      "status": "active",
+      "createdAt": "2026-02-28T16:30:00.000Z"
+    },
+    {
+      "id": "prod6",
+      "name": "Non-Stick Cookware Set",
+      "description": "12-piece non-stick cookware set with ceramic coating",
+      "price": 149.99,
+      "category": "Home & Kitchen",
+      "categoryId": "cat3",
+      "image": "https://placehold.co/200x200/8b5cf6/ffffff?text=Cookware",
+      "stock": 7,
+      "status": "active",
+      "createdAt": "2026-01-10T08:00:00.000Z"
+    },
+    {
+      "id": "prod7",
+      "name": "TypeScript Programming Guide",
+      "description": "Comprehensive guide to TypeScript and modern JavaScript development",
+      "price": 39.99,
+      "category": "Books",
+      "categoryId": "cat4",
+      "image": "https://placehold.co/200x200/06b6d4/ffffff?text=TS+Book",
+      "stock": 60,
+      "status": "active",
+      "createdAt": "2026-03-15T13:00:00.000Z"
+    },
+    {
+      "id": "prod8",
+      "name": "Yoga Mat Premium",
+      "description": "Extra thick eco-friendly yoga mat with non-slip surface",
+      "price": 34.99,
+      "category": "Sports",
+      "categoryId": "cat5",
+      "image": "https://placehold.co/200x200/ec4899/ffffff?text=Yoga+Mat",
+      "stock": 35,
+      "status": "active",
+      "createdAt": "2026-02-20T10:00:00.000Z"
+    },
+    {
+      "id": "prod9",
+      "name": "Adjustable Dumbbells",
+      "description": "Set of 2 adjustable dumbbells from 5-25 lbs each",
+      "price": 129.99,
+      "category": "Sports",
+      "categoryId": "cat5",
+      "image": "https://placehold.co/200x200/14b8a6/ffffff?text=Dumbbells",
+      "stock": 12,
+      "status": "active",
+      "createdAt": "2026-04-01T15:00:00.000Z"
+    },
+    {
+      "id": "prod10",
+      "name": "Wireless Charging Pad",
+      "description": "Fast wireless charger compatible with all Qi devices",
+      "price": 29.99,
+      "category": "Electronics",
+      "categoryId": "cat1",
+      "image": "https://placehold.co/200x200/6366f1/ffffff?text=Charger",
+      "stock": 0,
+      "status": "inactive",
+      "createdAt": "2026-01-05T12:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord1",
+      "customerName": "John Smith",
+      "customerEmail": "john.smith@email.com",
+      "customerPhone": "+1-555-0101",
+      "shippingAddress": "123 Main Street, Apt 4B, New York, NY 10001",
+      "items": [
+        {
+          "productId": "prod1",
+          "productName": "Wireless Bluetooth Headphones",
+          "quantity": 1,
+          "price": 79.99
+        },
+        {
+          "productId": "prod7",
+          "productName": "TypeScript Programming Guide",
+          "quantity": 2,
+          "price": 39.99
+        }
+      ],
+      "total": 159.97,
+      "status": "pending",
+      "paymentStatus": "paid",
+      "orderDate": "2026-03-10T09:30:00.000Z",
+      "notes": "Leave at front desk"
+    },
+    {
+      "id": "ord2",
+      "customerName": "Sarah Johnson",
+      "customerEmail": "sarah.j@email.com",
+      "customerPhone": "+1-555-0102",
+      "shippingAddress": "456 Oak Avenue, Los Angeles, CA 90001",
+      "items": [
+        {
+          "productId": "prod3",
+          "productName": "Classic Cotton T-Shirt",
+          "quantity": 3,
+          "price": 24.99
+        },
+        {
+          "productId": "prod5",
+          "productName": "Stainless Steel Blender",
+          "quantity": 1,
+          "price": 89.99
+        }
+      ],
+      "total": 164.96,
+      "status": "shipped",
+      "paymentStatus": "paid",
+      "orderDate": "2026-04-05T14:15:00.000Z"
+    },
+    {
+      "id": "ord3",
+      "customerName": "Mike Chen",
+      "customerEmail": "mike.chen@email.com",
+      "customerPhone": "+1-555-0103",
+      "shippingAddress": "789 Pine Road, Chicago, IL 60601",
+      "items": [
+        {
+          "productId": "prod2",
+          "productName": "Smart Watch Pro",
+          "quantity": 1,
+          "price": 199.99
+        }
+      ],
+      "total": 199.99,
+      "status": "shipped",
+      "paymentStatus": "unpaid",
+      "orderDate": "2026-05-20T11:00:00.000Z"
+    },
+    {
+      "id": "ord4",
+      "customerName": "Emily Davis",
+      "customerEmail": "emily.d@email.com",
+      "customerPhone": "+1-555-0104",
+      "shippingAddress": "321 Elm Street, Houston, TX 77001",
+      "items": [
+        {
+          "productId": "prod8",
+          "productName": "Yoga Mat Premium",
+          "quantity": 1,
+          "price": 34.99
+        },
+        {
+          "productId": "prod9",
+          "productName": "Adjustable Dumbbells",
+          "quantity": 1,
+          "price": 129.99
+        }
+      ],
+      "total": 164.98,
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "orderDate": "2026-06-18T08:45:00.000Z"
+    },
+    {
+      "id": "ord5",
+      "customerName": "Robert Wilson",
+      "customerEmail": "rob.wilson@email.com",
+      "customerPhone": "+1-555-0105",
+      "shippingAddress": "654 Maple Drive, Seattle, WA 98101",
+      "items": [
+        {
+          "productId": "prod6",
+          "productName": "Non-Stick Cookware Set",
+          "quantity": 1,
+          "price": 149.99
+        },
+        {
+          "productId": "prod5",
+          "productName": "Stainless Steel Blender",
+          "quantity": 1,
+          "price": 89.99
+        }
+      ],
+      "total": 239.98,
+      "status": "cancelled",
+      "paymentStatus": "refunded",
+      "orderDate": "2026-04-22T16:00:00.000Z",
+      "notes": "Customer requested cancellation - out of stock"
+    },
+    {
+      "id": "ord6",
+      "customerName": "Lisa Brown",
+      "customerEmail": "lisa.brown@email.com",
+      "customerPhone": "+1-555-0106",
+      "shippingAddress": "987 Cedar Lane, Miami, FL 33101",
+      "items": [
+        {
+          "productId": "prod1",
+          "productName": "Wireless Bluetooth Headphones",
+          "quantity": 2,
+          "price": 79.99
+        },
+        {
+          "productId": "prod2",
+          "productName": "Smart Watch Pro",
+          "quantity": 1,
+          "price": 199.99
+        },
+        {
+          "productId": "prod10",
+          "productName": "Wireless Charging Pad",
+          "quantity": 1,
+          "price": 29.99
+        }
+      ],
+      "total": 389.96,
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "orderDate": "2026-06-19T10:30:00.000Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

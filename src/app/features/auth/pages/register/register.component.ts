@@ -10,10 +10,16 @@ export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): V
   const confirmPassword = control.get('confirmPassword');
 
   if (password && confirmPassword && password.value !== confirmPassword.value) {
-    // Return custom error and set error on confirmPassword field
-    confirmPassword.setErrors({ passwordMismatch: true });
+    confirmPassword.setErrors({ ...confirmPassword.errors, passwordMismatch: true });
     return { passwordMismatch: true };
   }
+
+  if (confirmPassword?.hasError('passwordMismatch')) {
+    const errors = { ...confirmPassword.errors };
+    delete errors['passwordMismatch'];
+    confirmPassword.setErrors(Object.keys(errors).length ? errors : null);
+  }
+
   return null;
 };
 
@@ -32,8 +38,7 @@ export class RegisterComponent {
     fullName: ['', [Validators.required, Validators.minLength(3)]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
-    confirmPassword: ['', [Validators.required]],
-    role: ['user', [Validators.required]] // Default to 'user' role
+    confirmPassword: ['', [Validators.required]]
   }, { validators: passwordMatchValidator });
 
   isLoading = false;
@@ -50,9 +55,9 @@ export class RegisterComponent {
     this.errorMessage = '';
     this.successMessage = '';
 
-    const { fullName, email, password, role } = this.registerForm.value;
+    const { fullName, email, password } = this.registerForm.value;
 
-    this.authService.register({ fullName, email, password, role }).subscribe({
+    this.authService.register({ fullName, email, password }).subscribe({
       next: () => {
         this.isLoading = false;
         this.successMessage = 'Registration successful! Redirecting to login...';

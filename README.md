@@ -1,5 +1,13 @@
 # AngularProject
 
+## Security scope
+
+This project uses JSON Server as a development-only mock API. The Angular guards and
+mock token protect the user interface flow, but JSON Server does not validate tokens,
+hash passwords, or enforce roles on API endpoints. Do not deploy `db.json` or use this
+authentication approach in production. A production version requires a real backend
+that hashes passwords and authorizes every protected request server-side.
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
 
 ## Development server

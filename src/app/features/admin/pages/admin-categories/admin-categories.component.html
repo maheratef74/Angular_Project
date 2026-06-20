@@ -1,0 +1,113 @@
+<div class="container-fluid py-4 animate-fade-in admin-page">
+  <div class="d-flex justify-content-between align-items-center mb-4 admin-page-header">
+    <div>
+      <span class="admin-eyebrow">Catalog / Structure</span>
+      <h2 class="fw-bold mb-1">Categories Management</h2>
+      <p class="text-muted mb-0">{{ filteredCategories.length }} categor(ies) found</p>
+    </div>
+    <button class="btn admin-primary-btn fw-semibold d-flex align-items-center gap-2" (click)="openAddModal()">
+      <i class="bi bi-plus-lg"></i> Add Category
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div class="card border-0 shadow-sm mb-4 admin-filter-panel">
+    <div class="card-body">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+        <input type="search" class="form-control" aria-label="Search categories" placeholder="Search categories..." [(ngModel)]="searchTerm" (input)="applyFilters()">
+        <button class="btn btn-outline-secondary" *ngIf="searchTerm" (click)="searchTerm=''; applyFilters()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 text-center py-5" *ngIf="loading">
+      <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading categories</span></span>
+    </div>
+    <div class="col-lg-4 col-md-6" *ngFor="let category of filteredCategories">
+      <div class="card border-0 shadow-sm h-100 admin-category-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="card-title fw-bold mb-1">{{ category.name }}</h5>
+              <p class="card-text text-muted small mb-0">{{ category.description }}</p>
+            </div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill fs-6">
+              {{ category.productCount ?? 0 }}
+            </span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" (click)="openEditModal(category)">
+              <i class="bi bi-pencil me-1"></i> Edit
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="confirmDelete(category)"
+                    [disabled]="(category.productCount ?? 0) > 0">
+              <i class="bi bi-trash me-1"></i> Delete
+            </button>
+          </div>
+          <div *ngIf="(category.productCount ?? 0) > 0" class="mt-2">
+            <small class="text-warning"><i class="bi bi-info-circle me-1"></i>Has {{ category.productCount }} product(s) - remove them first</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12" *ngIf="!loading && filteredCategories.length === 0">
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-folder-plus fs-1 d-block mb-2"></i>
+        No categories found
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal admin-modal" [class.show]="showModal" [class.d-block]="showModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="category-form-title">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 id="category-form-title" class="modal-title fw-bold">{{ isEditing ? 'Edit Category' : 'Add Category' }}</h5>
+        <button type="button" class="btn-close" aria-label="Close category form" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-semibold small text-muted">Category Name</label>
+          <input type="text" class="form-control" maxlength="80" [(ngModel)]="formCategory.name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small text-muted">Description</label>
+          <textarea class="form-control" rows="3" maxlength="500" [(ngModel)]="formCategory.description"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary" (click)="closeModal()">Cancel</button>
+        <button type="button" class="btn admin-primary-btn fw-semibold px-4" (click)="saveCategory()" [disabled]="submitting || !formCategory.name">
+          <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2"></span>
+          {{ isEditing ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showModal"></div>
+
+<div class="modal admin-modal" [class.show]="showDeleteConfirm" [class.d-block]="showDeleteConfirm" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="delete-category-title">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-exclamation-triangle text-danger fs-1 mb-3 d-block"></i>
+        <h5 id="delete-category-title" class="fw-bold">Delete Category?</h5>
+        <p class="text-muted mb-0">Are you sure you want to delete <strong>{{ deleteTarget?.name }}</strong>? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center pt-0">
+        <button type="button" class="btn btn-outline-secondary px-4" (click)="cancelDelete()">Cancel</button>
+        <button type="button" class="btn btn-danger fw-semibold px-4" (click)="doDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showDeleteConfirm"></div>
