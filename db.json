@@ -1,0 +1,19 @@
+{
+  "users": [
+    {
+      "fullName": "Maher Atef",
+      "email": "maheratef600@gmail.com",
+      "password": "123456",
+      "role": "user",
+      "id": "1Wx5X3rdB7Y"
+    },
+    {
+      "fullName": "Maher Atef",
+      "email": "maheratef601@gmail.com",
+      "password": "123456",
+      "role": "admin",
+      "id": "yDbis6_oix4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

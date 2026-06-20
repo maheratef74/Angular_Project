@@ -1,0 +1,70 @@
+<div class="container py-4 animate-fade-in">
+  <!-- Welcome Jumbotron -->
+  <div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
+    <div class="container-fluid py-2">
+      <h1 class="display-5 fw-bold text-dark">Welcome, {{ currentUser?.fullName }}!</h1>
+      <p class="col-md-8 fs-4 text-muted">You are logged into the graduation project dashboard as an 
+        <span class="badge" [ngClass]="currentUser?.role === 'admin' ? 'bg-danger' : 'bg-primary'">
+          {{ currentUser?.role | uppercase }}
+        </span>.
+      </p>
+      <button class="btn btn-outline-danger btn-lg" type="button" (click)="logout()">
+        <i class="bi bi-box-arrow-right me-2"></i>Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="row align-items-stretch">
+    <!-- User details card -->
+    <div class="col-md-6 mb-4">
+      <div class="h-100 p-4 bg-white border rounded-3 shadow-sm d-flex flex-column">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-person-badge text-primary fs-3 me-3"></i>
+          <h2 class="h4 mb-0 fw-bold">User Profile Information</h2>
+        </div>
+        <hr />
+        <ul class="list-group list-group-flush mb-4">
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span class="text-muted fw-semibold">Full Name</span>
+            <span class="text-dark fw-bold">{{ currentUser?.fullName }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span class="text-muted fw-semibold">Email Address</span>
+            <span class="text-dark">{{ currentUser?.email }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span class="text-muted fw-semibold">Assigned Role</span>
+            <span class="badge rounded-pill px-3 py-2 fw-semibold" 
+                  [ngClass]="currentUser?.role === 'admin' ? 'bg-danger-subtle text-danger border border-danger-subtle' : 'bg-primary-subtle text-primary border border-primary-subtle'">
+              {{ currentUser?.role | titlecase }}
+            </span>
+          </li>
+        </ul>
+        <div class="mt-auto">
+          <p class="text-muted small mb-0"><i class="bi bi-info-circle me-1"></i> These details are loaded dynamically from <code>localStorage</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JWT Token Details card -->
+    <div class="col-md-6 mb-4">
+      <div class="h-100 p-4 bg-dark text-white border rounded-3 shadow-sm d-flex flex-column">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-key-fill text-warning fs-3 me-3"></i>
+          <h2 class="h4 mb-0 fw-bold text-warning">Mock JWT Session Token</h2>
+        </div>
+        <hr class="border-secondary" />
+        <p class="text-light-50 small">Below is the base64-encoded mock JSON Web Token stored in <code>localStorage</code>:</p>
+        <div class="bg-black p-3 rounded mb-3 text-break font-monospace small border border-secondary text-warning select-all" style="max-height: 120px; overflow-y: auto;">
+          {{ token }}
+        </div>
+        <div class="mt-auto">
+          <div class="alert alert-secondary bg-opacity-10 text-light border-secondary small mb-0" role="alert">
+            <i class="bi bi-shield-check-fill text-success me-2"></i>
+            This token is automatically attached to all outbound backend HTTP requests by the <code>AuthInterceptor</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

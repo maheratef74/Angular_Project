@@ -1,0 +1,152 @@
+<div class="card border-0 shadow-lg p-4 register-card animate-fade-in">
+  <div class="text-center mb-4">
+    <div class="auth-icon-wrapper mb-3 mx-auto">
+      <i class="bi bi-person-plus-fill auth-icon text-primary fs-1"></i>
+    </div>
+    <h3 class="fw-bold text-dark">Create Account</h3>
+    <p class="text-muted small">Register to get access to the graduation project</p>
+  </div>
+
+  <!-- Alerts -->
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show animate-fade-in" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success animate-fade-in" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+    <!-- Full Name Field -->
+    <div class="form-floating mb-3">
+      <input
+        type="text"
+        id="fullName"
+        formControlName="fullName"
+        class="form-control"
+        [class.is-invalid]="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid"
+        placeholder="John Doe"
+        autocomplete="name"
+      />
+      <label for="fullName"><i class="bi bi-person me-2"></i>Full Name</label>
+      <div class="invalid-feedback" *ngIf="registerForm.get('fullName')?.hasError('required')">
+        Full Name is required.
+      </div>
+      <div class="invalid-feedback" *ngIf="registerForm.get('fullName')?.hasError('minlength')">
+        Name must be at least 3 characters.
+      </div>
+    </div>
+
+    <!-- Email Field -->
+    <div class="form-floating mb-3">
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        class="form-control"
+        [class.is-invalid]="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+        placeholder="name@example.com"
+        autocomplete="email"
+      />
+      <label for="email"><i class="bi bi-envelope me-2"></i>Email Address</label>
+      <div class="invalid-feedback" *ngIf="registerForm.get('email')?.hasError('required')">
+        Email is required.
+      </div>
+      <div class="invalid-feedback" *ngIf="registerForm.get('email')?.hasError('email')">
+        Please enter a valid email address.
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-floating mb-3">
+      <input
+        type="password"
+        id="password"
+        formControlName="password"
+        class="form-control"
+        [class.is-invalid]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid"
+        placeholder="Password"
+        autocomplete="new-password"
+      />
+      <label for="password"><i class="bi bi-key me-2"></i>Password</label>
+      <div class="invalid-feedback" *ngIf="registerForm.get('password')?.hasError('required')">
+        Password is required.
+      </div>
+      <div class="invalid-feedback" *ngIf="registerForm.get('password')?.hasError('minlength')">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <!-- Confirm Password Field -->
+    <div class="form-floating mb-3">
+      <input
+        type="password"
+        id="confirmPassword"
+        formControlName="confirmPassword"
+        class="form-control"
+        [class.is-invalid]="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+      />
+      <label for="confirmPassword"><i class="bi bi-shield-check me-2"></i>Confirm Password</label>
+      <div class="invalid-feedback" *ngIf="registerForm.get('confirmPassword')?.hasError('required')">
+        Please confirm your password.
+      </div>
+      <div class="invalid-feedback" *ngIf="registerForm.get('confirmPassword')?.hasError('passwordMismatch')">
+        Passwords do not match.
+      </div>
+    </div>
+
+    <!-- Role Selection (User/Admin) -->
+    <div class="mb-4">
+      <label class="form-label text-muted small fw-semibold d-block mb-2">Select User Role</label>
+      <div class="btn-group w-100" role="group" aria-label="Role selector">
+        <input
+          type="radio"
+          class="btn-check"
+          name="role"
+          id="roleUser"
+          value="user"
+          formControlName="role"
+          checked
+        />
+        <label class="btn btn-outline-primary py-2 w-50 fw-semibold" for="roleUser">
+          <i class="bi bi-people me-1"></i> User Role
+        </label>
+
+        <input
+          type="radio"
+          class="btn-check"
+          name="role"
+          id="roleAdmin"
+          value="admin"
+          formControlName="role"
+        />
+        <label class="btn btn-outline-primary py-2 w-50 fw-semibold" for="roleAdmin">
+          <i class="bi bi-shield-lock me-1"></i> Admin Role
+        </label>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="btn btn-primary w-100 py-3 mb-3 fw-semibold shadow-sm submit-btn"
+      [disabled]="isLoading"
+    >
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      <span *ngIf="!isLoading">Register <i class="bi bi-person-plus ms-2"></i></span>
+      <span *ngIf="isLoading">Registering...</span>
+    </button>
+  </form>
+
+  <div class="text-center mt-3">
+    <p class="text-muted small mb-0">
+      Already have an account?
+      <a routerLink="/login" class="fw-semibold text-primary text-decoration-none hover-underline">Login here</a>
+    </p>
+  </div>
+</div>
